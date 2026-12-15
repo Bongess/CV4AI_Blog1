@@ -1,15 +1,16 @@
 <?php
 require_once __DIR__ . "/config/db.php";
+require_once __DIR__ . "/layout/message.php";
 
 // 1) Načtení příspěvku z databáze – MUSÍ být před HTML
 if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
-    die("Chybí ID příspěvku.");
+    zprava("", "Chybí ID příspěvku.");
 }
 $statement = $pdo->prepare("SELECT * FROM posts WHERE id = ?");
 $statement->execute([$_GET["id"]]);
 $row = $statement->fetch();
 if (!$row) {
-    die("Příspěvek neexistuje.");
+    zprava("", "Příspěvek neexistuje.");
 }
 
 // 2) Vykreslení stránky
@@ -17,8 +18,8 @@ require_once "layout/header.php";
 require_once "layout/navigation.php";
 ?>
 <div class="container mt-3">
-    <h1>Upravit příspěvek</h1>
-    <form method="POST" action="form_control/post/edit.php">
+    <h1 class="page-title">Upravit příspěvek</h1>
+    <form method="POST" action="form_control/post/edit.php" class="card card-body">
         <input type="hidden" name="id" value="<?= $row["id"] ?>">
         <div class="mb-3">
             <label for="title" class="form-label">Nadpis</label>

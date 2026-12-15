@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../../config/db.php";
+require_once __DIR__ . "/../../layout/message.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $title = $_POST["title"];
@@ -7,17 +8,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $minTitleLength = 5;
 
     if (empty($title)) {
-        echo "Musíš vyplnit nadpis";
-        die();
+        zprava("../../", "Musíš vyplnit nadpis", "create_post.php");
     }
     if (empty($content)) {
-        echo "Musíš vyplnit obsah";
-        die();
+        zprava("../../", "Musíš vyplnit obsah", "create_post.php");
     }
     // mb_strlen počítá znaky správně i s háčky a čárkami
     if (mb_strlen($title) < $minTitleLength) {
-        echo "Minimální délka nadpisu je: " . $minTitleLength;
-        die();
+        zprava("../../", "Minimální délka nadpisu je: " . $minTitleLength, "create_post.php");
     }
 
     $statement = $pdo->prepare("INSERT INTO posts (title, content) VALUES (?, ?)");

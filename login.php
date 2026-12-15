@@ -3,7 +3,7 @@ require_once('layout/header.php');
 require_once('layout/navigation.php');
 ?>
 <div class="container">
-    <form method="POST" action="form_control/user/login.php">
+    <form method="POST" action="form_control/user/login.php" class="card card-body">
         <div class="mb-3">
             <label for="username" class="form-label">Username</label>
             <input type="text" class="form-control" id="username" aria-describedby="username" name="username">

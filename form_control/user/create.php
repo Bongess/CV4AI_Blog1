@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../../config/db.php";
+require_once __DIR__ . "/../../layout/message.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
@@ -7,24 +8,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password_again = $_POST["password_again"];
 
     if (empty($username)) {
-        echo "Není zadáno uživatelské jméno";
-        die();
+        zprava("../../", "Není zadáno uživatelské jméno", "register.php");
     }
     if (empty($password) || empty($password_again)) {
-        echo "Není zadáno heslo";
-        die();
+        zprava("../../", "Není zadáno heslo", "register.php");
     }
     if ($password !== $password_again) {
-        echo "Hesla se neshodují!";
-        die();
+        zprava("../../", "Hesla se neshodují!", "register.php");
     }
 
     // Existuje už uživatel s tímto jménem?
     $statement = $pdo->prepare("SELECT * FROM users WHERE username = ?");
     $statement->execute([$username]);
     if ($statement->fetch()) {
-        echo "Jméno už existuje!";
-        die();
+        zprava("../../", "Jméno už existuje!", "register.php");
     }
 
     // Uložíme nového uživatele – heslo jen jako hash, nikdy jako text

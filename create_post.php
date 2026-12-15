@@ -3,8 +3,8 @@ require_once "layout/header.php";
 require_once "layout/navigation.php";
 ?>
 <div class="container mt-3">
-    <h1>Přidat příspěvek</h1>
-    <form method="POST" action="form_control/post/create.php">
+    <h1 class="page-title">Přidat příspěvek</h1>
+    <form method="POST" action="form_control/post/create.php" class="card card-body">
         <div class="mb-3">
             <label for="title" class="form-label">Nadpis</label>
             <input type="text" class="form-control" id="title" name="title" required minlength="5">

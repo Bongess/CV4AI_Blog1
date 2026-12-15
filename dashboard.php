@@ -8,8 +8,9 @@ if (!isset($_SESSION["username"])) {
 require_once('layout/header.php');
 require_once('layout/navigation.php');
 ?>
-    <div class="container">
-        <div class="border rounded-3 overflow-auto">
+    <div class="container mt-4">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="table-frame overflow-auto">
             <table class="table table-striped mb-0">
                 <thead>
                 <tr>
